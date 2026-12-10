@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Conexão Maternar — Taping Pós-Parto em São Paulo | Links</title>
-    <meta name="description" content="Conexão Maternar, por Dra Thainá Gaby: Taping Pós-Parto em São Paulo. Cuidamos de mulheres na fase mais delicada da vida, na maternidade e no domiciliar. Informações, WhatsApp e Curso Online de Taping Pós-Parto." />
+    <meta name="description" content="Conexão Maternar, por Dra Thainá Gaby: Taping Pós-Parto em São Paulo. Cuidamos de mulheres na fase mais delicada da vida, na maternidade e no Domiciliar. Informações, WhatsApp e Curso Online de Taping Pós-Parto." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Conexão Maternar — Taping Pós-Parto em São Paulo" />
@@ -20,7 +20,7 @@
       "@type": "LocalBusiness",
       "name": "Conexão Maternar",
       "legalName": "Conexão Clinic Maternar LTDA",
-      "description": "Assistência fisioterapêutica especializada em Taping Pós-Parto no pós-parto imediato, em maternidades de São Paulo e em atendimento domiciliar.",
+      "description": "Assistência fisioterapêutica especializada em Taping Pós-Parto no pós-parto imediato, em maternidades de São Paulo e em atendimento Domiciliar.",
       "founder": { "@type": "Person", "name": "Thainá Gaby", "jobTitle": "Fisioterapeuta" },
       "url": "https://www.conexaomaternar.com.br",
       "areaServed": { "@type": "City", "name": "São Paulo" },
@@ -40,6 +40,7 @@
         --gold: #b08d57;
         --gold-soft: #e2cda3;
         --accent-word: #8a6531;
+        --bordeaux: #7a2233;
         --wa: #25d366;
         --line: #e3d7c4;
         --shadow: 0 14px 32px rgba(59, 42, 31, .09);
@@ -57,6 +58,7 @@
           --gold: #cfa96e;
           --gold-soft: #7d6240;
           --accent-word: #e6c887;
+          --bordeaux: #e59aa5;
           --wa: #25d366;
           --line: #463527;
           --shadow: 0 14px 32px rgba(0, 0, 0, .35);
@@ -97,30 +99,42 @@
         font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
         font-size: 1.38em; line-height: 1; color: var(--accent-word); white-space: nowrap;
       }
-      /* Etiqueta única: ícone colado ao texto + prova social na mesma peça,
-         no mesmo formato levemente arredondado dos links. */
+      /* Assinatura (não clicável): medalha pequena, texto espaçado,
+         filete dourado com losango e prova social menor logo abaixo.
+         Sem caixa, sem fundo, sem sombra — não parece botão nem link. */
       .badge {
-        margin: 20px auto 0; max-width: 340px;
-        display: flex; align-items: center; gap: 11px;
-        padding: 11px 16px; text-align: left;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-        box-shadow: var(--shadow);
+        margin: 22px auto 0; max-width: 340px;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 0 8px; text-align: center;
       }
       .badge .medal {
-        width: 36px; height: 36px; flex: none; border-radius: 12px;
         display: grid; place-items: center;
-        background: var(--surface-2); color: var(--gold);
+        color: var(--gold);
       }
-      .badge .medal svg { width: 20px; height: 20px; }
-      .badge-txt { flex: 1; min-width: 0; }
+      .badge .medal svg { width: 22px; height: 22px; }
       .badge-label {
-        display: block;
-        font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-        color: var(--brown); line-height: 1.45;
+        display: block; margin-top: 8px;
+        font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+        color: var(--brown); line-height: 1.55;
+      }
+      .badge-rule {
+        display: flex; align-items: center; gap: 9px;
+        width: min(210px, 72%); margin-top: 11px;
+      }
+      .badge-rule::before, .badge-rule::after {
+        content: ""; flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+      .badge-rule::after {
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+      .badge-rule .diamond {
+        width: 5px; height: 5px; flex: none;
+        background: var(--gold); transform: rotate(45deg);
       }
       .proof {
-        display: block; margin-top: 2px;
-        font-size: .82rem; font-weight: 600; color: var(--ink-soft); line-height: 1.35;
+        display: block; margin-top: 9px;
+        font-size: .78rem; font-weight: 600; color: var(--ink-soft); line-height: 1.35;
       }
       .proof strong {
         font-weight: 800; color: var(--brown);
@@ -154,6 +168,7 @@
       .link-card.primary .arrow { color: var(--gold-soft); }
       .txt { flex: 1; min-width: 0; }
       .txt .t { font-family: "Manrope", system-ui, sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: .01em; line-height: 1.25; display: block; }
+      .txt .t .emerg { color: var(--bordeaux); }
       .txt .desc { font-size: .81rem; font-weight: 500; color: var(--ink-soft); display: block; margin-top: 1px; line-height: 1.35; }
       .arrow { color: var(--gold); flex: none; display: grid; place-items: center; transition: transform .25s ease; }
       .link-card:hover .arrow { transform: translateX(4px); }
@@ -206,10 +221,9 @@
           <span class="medal" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9.2 13.2 7.8 20l4.2-2.6L16.2 20l-1.4-6.8"/></svg>
           </span>
-          <span class="badge-txt">
-            <span class="badge-label">Pioneira em Taping Pós-Parto em São Paulo-SP</span>
-            <span class="proof"><strong>+850</strong> atendimentos</span>
-          </span>
+          <span class="badge-label">Pioneira em Taping Pós-Parto em São Paulo-SP</span>
+          <span class="badge-rule" aria-hidden="true"><span class="diamond"></span></span>
+          <span class="proof"><strong>+850</strong> atendimentos</span>
         </div>
       </header>
 
@@ -246,7 +260,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5.8A1.8 1.8 0 0 1 6.8 4h6.4A1.8 1.8 0 0 1 15 5.8V21"/><path d="M15 10h2.2A1.8 1.8 0 0 1 19 11.8V21"/><path d="M2.8 21h18.4"/><path d="M10 15.9s-3-1.85-3-3.85c0-1.02.8-1.85 1.75-1.85.52 0 1 .28 1.25.7.25-.42.73-.7 1.25-.7.95 0 1.75.83 1.75 1.85 0 2-3 3.85-3 3.85z" fill="currentColor" stroke="none"/></svg>
             </span>
             <span class="txt">
-              <span class="t">Atendimento Emergencial</span>
+              <span class="t">Atendimento <span class="emerg">Emergencial</span></span>
               <span class="desc">Pacientes na Maternidade ou Laserterapia</span>
             </span>
             <span class="arrow" aria-hidden="true">
@@ -274,7 +288,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
           @conexaomaternar
         </a>
-        <p>São Paulo · Maternidade e domiciliar</p>
+        <p>São Paulo · Maternidade e Domiciliar</p>
         <p class="legal">Conexão Clinic Maternar LTDA</p>
       </footer>
     </div>
