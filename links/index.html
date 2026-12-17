@@ -13,7 +13,7 @@
     <meta property="og:description" content="Cuidamos de mulheres na fase mais delicada da vida, levando conforto e segurança. +850 atendimentos. Informações, WhatsApp e curso online." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -85,8 +85,10 @@
 
       /* ---------- Header ---------- */
       header { text-align: center; padding: 34px 0 4px; }
+      /* Somente "Conexão Maternar" permanece em Italiana;
+         todos os demais títulos usam Instrument Serif. */
       h1 {
-        font-family: "Italiana", "Cormorant Garamond", Georgia, serif;
+        font-family: "Italiana", "Instrument Serif", Georgia, serif;
         font-size: clamp(2.35rem, 10.5vw, 3.1rem); font-weight: 400;
         letter-spacing: .045em;
         line-height: 1.08; margin: 0 0 14px; color: var(--ink);
@@ -96,8 +98,8 @@
         font-size: 1.02rem; color: var(--ink-soft); margin: 0 auto; max-width: 22rem; line-height: 1.6;
       }
       .tagline em {
-        font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
-        font-size: 1.38em; line-height: 1; color: var(--accent-word); white-space: nowrap;
+        font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+        font-size: 1.34em; line-height: 1; color: var(--accent-word); white-space: nowrap;
       }
       /* Assinatura (não clicável): medalha pequena, texto espaçado,
          filete dourado com losango e prova social menor logo abaixo.
@@ -167,7 +169,7 @@
       .link-card.primary .desc { color: #e9dcc4; }
       .link-card.primary .arrow { color: var(--gold-soft); }
       .txt { flex: 1; min-width: 0; }
-      .txt .t { font-family: "Manrope", system-ui, sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: .01em; line-height: 1.25; display: block; }
+      .txt .t { font-family: "Instrument Serif", Georgia, serif; font-size: 1.32rem; font-weight: 400; letter-spacing: .01em; line-height: 1.15; display: block; }
       .txt .t .emerg { color: var(--bordeaux); }
       .txt .desc { font-size: .81rem; font-weight: 500; color: var(--ink-soft); display: block; margin-top: 1px; line-height: 1.35; }
       .arrow { color: var(--gold); flex: none; display: grid; place-items: center; transition: transform .25s ease; }
@@ -203,7 +205,7 @@
       .rise { opacity: 0; transform: translateY(16px); animation: rise .7s ease forwards; }
       .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; }
       .rise.d3 { animation-delay: .28s; } .rise.d4 { animation-delay: .38s; }
-      .rise.d5 { animation-delay: .48s; }
+      .rise.d5 { animation-delay: .48s; } .rise.d6 { animation-delay: .58s; }
       @keyframes rise { to { opacity: 1; transform: none; } }
       @media (prefers-reduced-motion: reduce) {
         .rise { opacity: 1; transform: none; animation: none; }
@@ -275,6 +277,19 @@
             <span class="txt">
               <span class="t">Curso Online</span>
               <span class="desc">Taping Pós-Parto · Para Profissionais</span>
+            </span>
+            <span class="arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="link-card rise d6" href="https://www.cursotapingposparto.com.br/#extensao-presencial" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.8" width="18" height="3.6" rx="1.8" transform="rotate(-5 12 5.6)"/><path d="M9.2 21.4v-3.9c-1.7-.9-2.8-2.6-3-4.6-.1-1.2 1.2-1.9 2.1-1.1l1.7 1.5V9.7c0-1 .7-1.7 1.5-1.7s1.5.7 1.5 1.7v2.1c0-1 .7-1.7 1.5-1.7s1.5.7 1.5 1.7v4.6c0 2-1 3.8-2.6 5"/></svg>
+            </span>
+            <span class="txt">
+              <span class="t">Curso Prático Presencial</span>
+              <span class="desc">Extensão Presencial · Para Profissionais</span>
             </span>
             <span class="arrow" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
