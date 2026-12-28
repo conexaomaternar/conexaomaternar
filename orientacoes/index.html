@@ -57,14 +57,15 @@
       linear-gradient(160deg, var(--brown-2), var(--brown) 65%);
     color:var(--cream); padding:56px 0 52px;
   }
-  /* Mulher do logo, sem a borda circular: grande, ocupando toda a altura
-     desta parte da página, em transparência elegante atrás do texto */
+  /* Mulher do logo, sem a borda circular, em transparência elegante atrás
+     do texto. Menor e inteira dentro da abertura, para a barriga do
+     símbolo aparecer em vez de ficar cortada ou atrás da caixa */
   .hero-woman{
-    position:absolute; z-index:0; top:50%; right:max(-72px, calc(50% - 500px));
-    height:104%; width:auto; max-width:none; opacity:.24;
+    position:absolute; z-index:0; top:50%; right:max(-8px, calc(50% - 490px));
+    height:80%; width:auto; max-width:none; opacity:.22;
     transform:translateY(-50%); pointer-events:none; user-select:none;
-    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
-    mask-image:linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image:linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
   }
   .hero .wrap{position:relative; z-index:1}
   .hero-content{max-width:680px}
@@ -156,6 +157,12 @@
   .janela-line{flex:1; height:0; border-top:3px dotted var(--gold); margin-bottom:34px}
 
   /* ---------- Tabs Parto Vaginal / Cesárea ---------- */
+  /* Orientação acima das abas, para a paciente entender de imediato
+     que é ali que ela escolhe a via de parto */
+  .via-select-label{
+    margin:0 0 10px; text-align:center;
+    font-size:20px; font-weight:700; color:var(--brown);
+  }
   .tabs{display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--surface-2); padding:8px; border-radius:28px; margin-bottom:24px}
   .tabs button{
     min-height:64px; border:0; border-radius:22px; cursor:pointer;
@@ -269,8 +276,10 @@
   .progress-fill{height:100%; width:0; background:var(--accent-mala); border-radius:999px; transition:width .3s ease}
   .progress-label{font-weight:700; white-space:nowrap}
   .check-list{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+  /* Símbolo (e o quadradinho de marcar) em linha própria, acima do texto:
+     o texto ocupa a largura toda do card, sem a coluna vazia ao lado */
   .check-list label{
-    display:flex; gap:18px; align-items:flex-start; cursor:pointer;
+    display:flex; flex-wrap:wrap; gap:14px 18px; align-items:center; cursor:pointer;
     background:var(--tint-mala); border:1.5px solid var(--line); border-radius:var(--radius);
     padding:22px; min-height:56px; transition:border-color .15s ease, background .15s ease;
   }
@@ -290,6 +299,7 @@
     display:grid;place-items:center;background:var(--surface-2);color:var(--caramel);
   }
   .item-icon .icon{width:30px;height:30px}
+  .check-list label > span:last-child{flex:1 1 100%}
   .check-list .item-title{font-weight:700; font-size:21px; display:block}
   .check-list .item-desc{color:var(--muted); display:block; margin-top:2px}
   .check-list .item-tip{
@@ -305,11 +315,13 @@
 
   /* ---------- Guidance cards ---------- */
   .guide{display:grid; gap:14px; margin:0; padding:0; list-style:none}
+  /* Símbolo em linha própria, acima do texto, pelo mesmo motivo da mala */
   .guide li{
-    display:flex; gap:18px; align-items:flex-start;
+    display:flex; flex-direction:column; gap:14px; align-items:stretch;
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     padding:24px 22px; box-shadow:0 6px 18px rgba(61,39,24,.06);
   }
+  .guide .item-icon{align-self:flex-start}
   .guide h3{margin:2px 0 4px; font-size:21px}
   .guide p{margin:0; color:var(--muted); max-width:62ch}
   .guide p strong{color:var(--ink)}
@@ -360,26 +372,156 @@
   }
   .sticky-wa .btn-wa{pointer-events:auto; width:min(560px,100%); justify-content:center; box-shadow:0 12px 30px rgba(18,140,75,.35)}
 
+  /* ---------- Celular: versão compacta ----------
+     Fontes menores mas legíveis, nada ocupando a tela inteira:
+     documento largo, botões em uma linha, atalhos 2 por linha,
+     linha do tempo sem corte, abas lado a lado, cards enxutos */
   @media (max-width:640px){
-    body{font-size:18px}
-    .hero{padding:44px 0 40px}
-    .hero-woman{right:-78px; height:106%; opacity:.16}
-    .doc-card{max-width:78%; padding:18px 20px; gap:14px}
-    .doc-card .icon{width:32px;height:32px}
-    .hero-actions .btn-wa, .hero-actions .btn-share{width:100%; justify-content:center}
-    #gestacao .sec-badge .icon{width:40px;height:40px}
-    .uti-grid{grid-template-columns:1fr}
-    .timeline{padding:20px 16px 10px}
-    .tabs button{font-size:17px; padding:12px 6px; gap:6px}
-    .tabs button .icon{width:22px;height:22px}
-    .tabs button .tab-chevron{width:20px;height:20px}
-    .via-panel,.wa-card,.alerts{padding:26px 20px}
-    .guide li,.check-list label{padding:20px 16px; gap:14px}
-    .item-icon{width:48px;height:48px}
-    .sec-badge{width:56px;height:56px}
-    .btn-wa{font-size:18px}
-    .janela{padding:22px 14px 16px}
-    .janela-point{width:64px}
+    body{
+      font-size:16.5px; line-height:1.5;
+      padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    }
+    .wrap{width:calc(100% - 32px)}
+
+    /* Hero enxuto */
+    .hero{padding:32px 0 28px}
+    /* Bem menor e ancorada no topo: a barriga aparece ao lado do título,
+       acima da caixa do documento, em vez de escondida atrás dela */
+    .hero-woman{top:6px; right:0; height:55%; opacity:.20; transform:none}
+    .brand{font-size:21px; letter-spacing:.12em}
+    .brand-rule{margin:14px 0 18px}
+    h1{font-size:38px; margin-bottom:14px}
+    .doc-card{
+      width:100%; max-width:100%; padding:14px 16px; gap:12px;
+      margin:0 0 16px; border-radius:14px;
+    }
+    .doc-card .icon{width:28px;height:28px}
+    .doc-card p{font-size:17px; line-height:1.3}
+    .doc-label{font-size:11.5px; letter-spacing:.08em; white-space:nowrap}
+    .hero-actions .btn-share{
+      width:100%; justify-content:center; white-space:nowrap;
+      min-height:50px; font-size:15.5px; padding:11px 14px; gap:9px;
+    }
+    .btn-share .icon{width:20px;height:20px}
+
+    /* Atalhos em grade, 2 por linha */
+    nav.chips{
+      display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:18px 0 0;
+    }
+    nav.chips a{
+      min-height:48px; padding:9px 11px; gap:8px;
+      font-size:14px; line-height:1.25; border-radius:16px;
+    }
+    nav.chips a .icon{width:19px;height:19px}
+    nav.chips a[href="#gestacao"] .icon{width:22px;height:22px}
+    /* "Orientações" numa linha, "Pós-Atendimento" inteiro na debaixo */
+    nav.chips a .chip-line2{display:block}
+
+    /* Seções */
+    section{padding:30px 0 4px}
+    .sec-head{gap:12px; margin-bottom:8px}
+    .sec-badge{width:44px;height:44px}
+    .sec-badge .icon{width:24px;height:24px}
+    #gestacao .sec-badge .icon{width:34px;height:34px}
+    h2{font-size:28px}
+    .sec-intro{font-size:16.5px; margin:6px 0 18px}
+
+    /* Linha do tempo 24h–72h sem cortar "Nascimento" */
+    .janela{padding:16px 10px 12px; margin-bottom:18px; border-radius:16px}
+    .janela-point{width:84px; gap:6px}
+    .janela-dot{width:42px;height:42px}
+    .janela-dot .icon{width:22px;height:22px}
+    .janela-label{font-size:15px}
+    .janela-line{min-width:10px; margin-bottom:27px; border-top-width:2.5px}
+
+    /* Abas lado a lado, cada uma em uma linha */
+    .via-select-label{font-size:17px; margin-bottom:8px}
+    .tabs{gap:6px; padding:6px; border-radius:20px; margin-bottom:16px}
+    .tabs button{
+      min-height:50px; font-size:14.5px; padding:8px 4px; gap:5px;
+      border-radius:15px; white-space:nowrap;
+    }
+    .tabs button .icon{width:18px;height:18px}
+    .tabs button .tab-chevron{width:16px;height:16px}
+
+    .via-panel{padding:20px 16px; border-radius:20px}
+    .via-panel h3{font-size:30px; margin-bottom:10px}
+    .via-panel p{margin-bottom:12px}
+    .via-pill{padding:14px 16px; font-size:16px; border-radius:18px; margin-top:16px}
+    .curativo{margin:4px 0 14px}
+    .curativo img{border-radius:14px}
+
+    .timeline{padding:16px 14px 8px; margin-top:16px; border-radius:16px}
+    .timeline h4{font-size:18px; margin-bottom:10px}
+    .timeline li{font-size:16.5px; gap:12px; padding:9px 10px 9px 6px; border-radius:12px}
+    .timeline li:not(:last-child)::before{left:21px; top:44px; bottom:-9px}
+    .timeline .step-dot{width:32px;height:32px; font-size:15px}
+    .timeline .step-note{font-size:15px}
+
+    .uti-grid{grid-template-columns:1fr; gap:12px; margin-top:12px}
+    .uti-card,.callout{padding:16px; gap:12px; border-radius:16px}
+    .callout{margin-top:12px}
+    .uti-card .icon,.callout .icon{width:28px;height:28px}
+    .uti-card h3,.callout h3{font-size:18px}
+    .uti-card p,.callout p{font-size:16px}
+
+    /* Cartão WhatsApp e alertas finais */
+    .wa-card,.alerts{padding:20px 16px; border-radius:20px}
+    .wa-rows{gap:16px; margin-bottom:16px}
+    .wa-row{gap:12px}
+    .wa-row .icon{width:26px;height:26px}
+    .wa-row p{font-size:16px}
+    .wa-preview{font-size:16px; padding:12px 14px; margin-bottom:16px}
+    .wa-preview span{font-size:12px}
+    .alerts{margin-top:18px}
+    .alerts ul{gap:14px}
+    .alerts li{font-size:17px; gap:12px}
+    .alerts li .icon{width:24px;height:24px}
+
+    /* Cards da mala e orientações, enxutos */
+    .progress-row{gap:12px; margin-bottom:12px}
+    .progress-track{height:10px}
+    .progress-label{font-size:15px}
+    .check-list,.guide{gap:10px}
+    .check-list label,.guide li{
+      padding:16px 14px; gap:12px; border-radius:16px;
+    }
+    .check-list input[type="checkbox"]{width:30px;height:30px;border-radius:8px}
+    .check-list input[type="checkbox"]:checked::after{left:9px;top:3px;width:8px;height:15px}
+    .item-icon{width:44px;height:44px}
+    .item-icon .icon{width:24px;height:24px}
+    .check-list .item-title{font-size:18px; line-height:1.3}
+    .check-list .item-desc{font-size:15.5px; line-height:1.4}
+    .check-list .item-tip{font-size:15.5px; margin-top:8px; gap:7px}
+    .check-list .item-tip .icon{width:20px;height:20px}
+    .guide h3{font-size:18px}
+    .guide p{font-size:16px}
+
+    footer{padding:36px 0 12px}
+    footer .closing{font-size:24px; margin-bottom:10px}
+    footer .signature{font-size:24px; margin:16px 0 4px}
+    footer p{font-size:15px}
+
+    /* Botões WhatsApp em uma linha, fixo mais baixo */
+    .btn-wa{
+      min-height:50px; font-size:16.5px; padding:11px 18px; gap:9px;
+      white-space:nowrap; justify-content:center;
+    }
+    .wa-card .btn-wa{width:100%}
+    .btn-wa svg{width:22px;height:22px}
+    .sticky-wa{
+      padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    }
+  }
+  /* Celulares estreitos: garante uma linha nos botões e nas abas */
+  @media (max-width:380px){
+    h1{font-size:34px}
+    .doc-card p{font-size:16px}
+    .hero-actions .btn-share{font-size:14.5px}
+    .tabs button{font-size:13.5px}
+    .janela-point{width:78px}
+    .janela-label{font-size:14px}
+    nav.chips a{font-size:13.5px}
   }
   @media print{
     .sticky-wa, nav.chips{display:none}
@@ -533,7 +675,7 @@
       <h1>Manual da <em>Paciente</em></h1>
       <div class="doc-card">
         <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
-        <p><span class="doc-label">Documento da Paciente</span>Atendimento Pós-Parto<br>Recomendações Paciente</p>
+        <p><span class="doc-label">Documento da Paciente</span>Atendimento Pós-Parto</p>
       </div>
       <div class="hero-actions">
         <a class="btn-share" href="https://wa.me/?text=Ol%C3%A1%21%20Compartilho%20com%20voc%C3%AA%20o%20Manual%20da%20Paciente%20Conex%C3%A3o%20Maternar%2C%20com%20as%20orienta%C3%A7%C3%B5es%20do%20meu%20atendimento%20p%C3%B3s-parto%3A%20https%3A//conexaomaternar.com.br/orientacoes" target="_blank" rel="noopener">
@@ -550,7 +692,7 @@
     <a href="#atendimento"><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg>Atendimento na Maternidade</a>
     <a href="#gestacao"><svg class="icon" aria-hidden="true"><use href="#i-pregnant"/></svg>Durante a Gestação</a>
     <a href="#mala"><svg class="icon" aria-hidden="true"><use href="#i-suitcase"/></svg>Recomendações Mala Maternidade</a>
-    <a href="#pos-atendimento"><svg class="icon" aria-hidden="true"><use href="#i-taping"/></svg>Orientações Pós-Atendimento</a>
+    <a href="#pos-atendimento"><svg class="icon" aria-hidden="true"><use href="#i-taping"/></svg><span>Orientações <span class="chip-line2">Pós-Atendimento</span></span></a>
   </nav>
 
   <!-- Atendimento na Maternidade -->
@@ -580,7 +722,9 @@
       </div>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Parto Vaginal ou Cesárea">
+    <p class="via-select-label" id="via-select-label">Selecione a Via de Parto:</p>
+
+    <div class="tabs" role="tablist" aria-labelledby="via-select-label">
       <button type="button" role="tab" id="tab-vaginal" aria-selected="true" aria-controls="painel-vaginal">
         <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Parto Vaginal<svg class="tab-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
       </button>
