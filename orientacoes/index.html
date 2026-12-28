@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="data:," />
 <title>Manual da Paciente Conexão Maternar</title>
@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Serif:ital@0;1&family=Italiana&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:light;
     --bg:#faf7f3; --surface:#ffffff; --surface-2:#f3ece3;
     --ink:#2b1d14; --muted:#6d5a4a; --line:#e3d5c4;
     --brown:#3d2718; --brown-2:#54371f; --caramel:#a9713f; --gold:#c39a63;
@@ -29,22 +30,10 @@
     --accent-gest:#a34a28; --accent-mala:#7e2f3c; --accent-pos:#85600f;
     --accent-home:#5c6424; --accent-uti:#800020;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1d130c; --surface:#2a1c12; --surface-2:#332416;
-      --ink:#f4eadd; --muted:#c9b299; --line:#4a3520;
-      --brown:#170e08; --brown-2:#241609;
-      --shadow:0 14px 36px rgba(0,0,0,.35);
-      --alert-bg:#120b06;
-      --tint-atend:#3a2d18; --tint-vaginal:#3b352c; --tint-cesarea:#4d3822;
-      --tint-home:#33391e; --tint-uti:#4a1f27; --tint-gest:#452b1c;
-      --tint-mala:#40262a; --tint-mala-done:#523136; --tint-pos:#40351a;
-      --accent-gest:#e0a173; --accent-mala:#d99aa4; --accent-pos:#dcbd76;
-      --accent-home:#bcc47e; --accent-uti:#eda9b2;
-    }
-  }
+  /* Fundo sempre off-white, mesmo com o celular em modo escuro:
+     a paciente lê melhor no claro, então não há variante escura */
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; background:var(--bg)}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -179,7 +168,6 @@
   .tabs button .tab-chevron{width:24px;height:24px;flex:none;animation:chevron-bob 1.8s ease-in-out infinite}
   @keyframes chevron-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
   .tabs button[aria-selected="true"]{background:var(--brown); color:var(--cream); box-shadow:var(--shadow)}
-  @media (prefers-color-scheme: dark){ .tabs button[aria-selected="true"]{background:var(--caramel); color:#fff} }
 
   .via-panel{
     border:1.5px solid var(--gold); border-radius:28px;
