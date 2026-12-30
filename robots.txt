@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /orientacoes/
+
+Sitemap: https://www.conexaomaternar.com.br/sitemap.xml

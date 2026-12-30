@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Conexão Maternar | Taping Pós-Parto em São Paulo</title>
-    <meta name="description" content="Conexão Maternar oferece assistência fisioterapêutica especializada no pós-parto imediato, com Taping Pós-Parto, Laserterapia e Drenagem Linfática, em maternidades de São Paulo e retorno domiciliar." />
+    <title>Taping Pós-Parto em São Paulo | Conexão Maternar</title>
+    <link rel="canonical" href="https://www.conexaomaternar.com.br/" />
+    <meta name="description" content="Fisioterapeutas aplicam Taping Pós-Parto na Maternidade a partir de 24h, com Laserterapia e retorno Domiciliar. São Paulo, ABC e Guarulhos. Agende na gestação." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Conexão Maternar | Taping Pós-Parto em São Paulo" />
-    <meta property="og:description" content="Seu puerpério pode ser mais leve, seguro e sem dor. Pioneiras em Taping Pós-Parto em São Paulo." />
+    <meta property="og:title" content="Taping Pós-Parto em São Paulo | Conexão Maternar" />
+    <meta property="og:url" content="https://www.conexaomaternar.com.br/" />
+    <meta property="og:image" content="https://www.conexaomaternar.com.br/equipe.jpg" />
+    <meta property="og:description" content="Fisioterapeutas aplicam Taping Pós-Parto na Maternidade a partir de 24h, com Laserterapia e retorno Domiciliar. São Paulo, ABC e Guarulhos. Agende na gestação." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,6 +26,16 @@
       "legalName": "Conexão Clinic Maternar LTDA",
       "description": "Assistência fisioterapêutica especializada em Taping Pós-Parto no pós-parto imediato, em maternidades de São Paulo e em atendimento domiciliar.",
       "founder": { "@type": "Person", "name": "Thainá Gaby", "jobTitle": "Fisioterapeuta" },
+      "employee": [
+        { "@type": "Person", "name": "Thainá Gaby", "jobTitle": "Fisioterapeuta" },
+        { "@type": "Person", "name": "Larissa Labanca", "jobTitle": "Fisioterapeuta" }
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Taping Pós-Parto", "url": "https://www.conexaomaternar.com.br/taping-pos-parto/" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laserterapia no Pós-Parto", "url": "https://www.conexaomaternar.com.br/laserterapia-pos-parto/" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Drenagem Linfática no Pós-Parto", "url": "https://www.conexaomaternar.com.br/drenagem-linfatica-pos-parto/" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Recuperação Pós-Cesárea", "url": "https://www.conexaomaternar.com.br/recuperacao-cesarea/" } }
+      ],
       "url": "https://www.conexaomaternar.com.br",
       "areaServed": { "@type": "City", "name": "São Paulo" },
       "sameAs": ["https://www.instagram.com/conexaomaternar/"],
@@ -234,7 +248,8 @@
         border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-lg);
         border: 1px solid var(--line);
       }
-      .about-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+      .about-photo { aspect-ratio: 941 / 1672; }
+      .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .about h3 {
         font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
         font-size: 1.65rem; color: var(--accent-word); margin: 0 0 14px;
@@ -419,12 +434,24 @@
         .sparkle { display: none; }
         * { animation: none !important; transition: none !important; }
       }
+
+      /* Destaque que passa pelos blocos (pedido Thainá 30/12) */
+      .stat, .places span { transition: border-color .45s ease, box-shadow .45s ease, transform .45s ease, background .45s ease; }
+      .stat.is-lit, .places span.is-lit {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 2px rgba(169,113,63,.28), var(--shadow);
+        transform: translateY(-2px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stat, .places span { transition: none; }
+        .stat.is-lit, .places span.is-lit { transform: none; }
+      }
     </style>
   </head>
   <body>
     <!--
       PUBLICACAO NO GITHUB (repo conexaomaternar/conexaomaternar):
-      Substitua SOMENTE este index.html. Nenhum outro arquivo precisa mudar.
+      PREVIA SEO 30/12/2026 — NAO PUBLICADO. Ao publicar, enviar tambem equipe-thaina-larissa.webp e as pastas novas, sitemap.xml e robots.txt.
       Este HTML referencia, na mesma pasta do index.html, os arquivos que ja
       existem no repositorio: equipe.jpg, antes-1.jpg a antes-6.jpg e
       depois-1.jpg a depois-6.jpg. Os icone-card1.png a icone-card3.png nao
@@ -449,9 +476,9 @@
       <!-- ============ HERO (copy original do site) ============ -->
       <header class="hero" id="topo">
         <p class="announce rise d1"><svg class="announce-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2.5h14"/><path d="M5 21.5h14"/><path d="M7 2.5v3.2c0 .5.2 1 .6 1.4l3.6 3.9c.5.5.5 1.4 0 1.9l-3.6 3.9c-.4.4-.6.9-.6 1.4v3.3"/><path d="M17 2.5v3.2c0 .5-.2 1-.6 1.4l-3.6 3.9c-.5.5-.5 1.4 0 1.9l3.6 3.9c.4.4.6.9.6 1.4v3.3"/><circle cx="12" cy="17.8" r=".4" fill="currentColor"/></svg><span>Gestante, você se programa para o parto. Planeje também o seu pós-parto!</span></p>
-        <h1 class="rise d2">Seu puerpério pode ser mais leve, seguro e <em>sem dor.</em></h1>
+        <h1 class="rise d2">Taping Pós-Parto em São Paulo, na Maternidade e Domiciliar</h1>
         <p class="pioneer rise d2"><span class="star" aria-hidden="true">✦</span> Pioneiras em Taping Pós-Parto em São Paulo <span class="star" aria-hidden="true">✦</span></p>
-        <p class="sub rise d3">E se as primeiras horas com seu bebê fossem de conexão — e não de preocupação com sua recuperação?</p>
+        <p class="sub rise d3">Fisioterapia no Pós-Parto imediato para você se recuperar com mais conforto e segurança.</p>
         <p class="sub2 rise d3">A <strong>Conexão Maternar</strong> oferece assistência fisioterapêutica especializada no pós-parto imediato, com Taping Pós-Parto, Laserterapia e Drenagem Linfática, para que você viva a chegada do seu bebê com o conforto e a segurança que merece.</p>
         <div class="hero-actions rise d4">
           <a class="btn btn-wa" href="https://wa.me/5511945911300?text=Vim%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!" target="_blank" rel="noopener">
@@ -467,7 +494,7 @@
           <div class="stat"><span class="lbl lbl-top">Indicado em</span><span class="num num-long">Cesárea e Parto Vaginal</span></div>
         </div>
         <div class="pillars">
-          <span><span class="star" aria-hidden="true">✦</span> Fisioterapeutas Especialistas</span>
+          <span><span class="star" aria-hidden="true">✦</span> Fisioterapeutas em Saúde da Mulher</span>
           <span><span class="star" aria-hidden="true">✦</span> Atendimento na Maternidade</span>
           <span><span class="star" aria-hidden="true">✦</span> Retorno Domiciliar</span>
         </div>
@@ -477,19 +504,19 @@
       <section id="quem-somos">
         <div class="about">
           <div class="about-photo">
-            <img src="equipe.jpg" onerror="this.onerror=null;this.src='https://www.conexaomaternar.com.br/equipe.jpg';" alt="Dra. Thainá Gaby e Dra. Larissa Labanca — Equipe Conexão Maternar" loading="lazy" />
+            <img src="equipe-thaina-larissa.webp" alt="Dra. Thainá Gaby, Fisioterapeuta, e Dra. Larissa Labanca, Fisioterapeuta — Conexão Maternar" width="900" height="1599" loading="lazy" />
           </div>
           <div>
             <p class="eyebrow"><span class="star" aria-hidden="true">✦</span> Quem Somos</p>
             <h2>Quem vai <em>cuidar</em> de você</h2>
-            <h3>Dra. Thainá Gaby &amp; Dra. Larissa Labanca</h3>
+            <h3>Dra. Thainá Gaby, Fisioterapeuta &amp; Dra. Larissa Labanca, Fisioterapeuta</h3>
             <p>Somos fisioterapeutas especializadas em <strong>Saúde da Mulher</strong>, com formação em fisioterapia pélvica e obstetrícia. Fundamos a Conexão Maternar com um propósito claro: transformar a experiência do pós-parto em São Paulo.</p>
-            <p>Com mais de <strong>700 atendimentos realizados</strong>, somos pioneiras na aplicação do Taping Pós-Parto aliado à Laserterapia e Drenagem Linfática — um protocolo exclusivo que vai muito além da bandagem.</p>
+            <p>Com mais de <strong>850 atendimentos realizados</strong>, somos pioneiras na aplicação do Taping Pós-Parto aliado à Laserterapia e Drenagem Linfática — um protocolo exclusivo que vai muito além da bandagem.</p>
             <p>Cada atendimento é feito com <strong>avaliação clínica criteriosa</strong>, escuta ativa e acolhimento real. Porque o pós-parto não precisa ser solitário — e você merece ter ao seu lado quem realmente entende o que está vivendo.</p>
             <ul class="creds">
               <li><span class="dot" aria-hidden="true">✦</span> Formação em Fisioterapia</li>
               <li><span class="dot" aria-hidden="true">✦</span> Especialização em Saúde da Mulher</li>
-              <li><span class="dot" aria-hidden="true">✦</span> +700 atendimentos em Maternidades de SP</li>
+              <li><span class="dot" aria-hidden="true">✦</span> +850 atendimentos em Maternidades de SP</li>
               <li><span class="dot" aria-hidden="true">✦</span> Pioneiras em Taping Pós-Parto</li>
               <li><span class="dot" aria-hidden="true">✦</span> Formamos profissionais em Taping Pós-Parto dentro do Método Conexão Maternar</li>
             </ul>
@@ -531,9 +558,9 @@
           <p class="lead">Atendemos nas maternidades de São Paulo, ABC e Guarulhos, com retorno domiciliar em toda a Grande São Paulo.</p>
         </div>
         <div class="places">
-          <span>São Paulo Capital</span><span>Santo André</span><span>Guarulhos</span><span>Alphaville</span><span>São Bernardo</span><span>Cotia</span><span>Osasco</span><span>São Caetano</span><span>Barueri</span><span>Mogi das Cruzes</span><span>Arujá</span><span>E outras regiões</span>
+          <span>São Luiz Star</span><span>Pro Matre Paulista</span><span>Santa Joana</span><span>Santa Maria</span><span>Albert Einstein</span><span>Vitória Anália Franco</span><span>São Luiz Anália Franco</span><span>Hospital da Luz Vila Mariana</span><span>São Luiz São Caetano</span><span>Hospital Brasil</span><span>Nipo-Brasileiro</span><span>São Luiz Osasco</span><span>Metropolitano Lapa</span><span>São Luiz Guarulhos</span><span>Hospital Carlos Chagas</span><span>Santa Helena</span><span>Unimed Guarulhos</span><span>NotreCare</span><span>Entre outras — consulte</span>
         </div>
-        <p class="places-note">*Atendimentos domiciliares realizados conforme disponibilidade de agenda. Entre em contato para confirmar sua região.</p>
+        <p class="places-note">O atendimento é realizado na maternidade onde você estiver internada, conforme a liberação e a rotina de cada hospital, com retorno Domiciliar. A citação dos hospitais não indica parceria oficial. Consulte a disponibilidade para a sua maternidade e região pelo WhatsApp.</p>
       </section>
 
       <!-- ============ DEPOIMENTOS ============ -->
@@ -541,7 +568,7 @@
         <div class="center">
           <p class="eyebrow"><span class="star" aria-hidden="true">✦</span> Depoimentos</p>
           <h2>O que nossas <em>pacientes</em> dizem</h2>
-          <p class="lead">Mais de 700 mães já viveram um puerpério mais confortável com a Conexão Maternar.</p>
+          <p class="lead">Mais de 850 mulheres já viveram um puerpério mais confortável com a Conexão Maternar.</p>
         </div>
         <div class="quotes">
           <article class="quote">
@@ -630,7 +657,7 @@
               <div class="answer">
                 <p>Nosso atendimento <strong>NÃO se resume à aplicação de taping.</strong> Qualquer profissional pode colar uma bandagem — mas o que fazemos vai muito além disso.</p>
                 <p>Na Conexão Maternar, você recebe uma <strong>assistência fisioterapêutica completa e especializada</strong>: avaliação clínica detalhada, laserterapia para cicatrização e alívio de fissuras, drenagem linfática, orientações individualizadas e acompanhamento em dois momentos críticos do pós-parto.</p>
-                <p>Somos <strong>pioneiras nessa técnica em São Paulo</strong>, com mais de 700 atendimentos e especialização em Saúde da Mulher. Você não está contratando um procedimento — está escolhendo <strong>segurança clínica, acolhimento e tranquilidade</strong> para um dos momentos mais importantes da sua vida.</p>
+                <p>Somos <strong>pioneiras nessa técnica em São Paulo</strong>, com mais de 850 atendimentos e especialização em Saúde da Mulher. Você não está contratando um procedimento — está escolhendo <strong>segurança clínica, acolhimento e tranquilidade</strong> para um dos momentos mais importantes da sua vida.</p>
               </div>
             </details>
             <details>
@@ -651,7 +678,7 @@
             </details>
             <details>
               <summary>A laserterapia é segura durante a amamentação?<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-              <div class="answer"><p><strong>Totalmente segura!</strong> A laserterapia de baixa intensidade é uma técnica não invasiva, indolor e sem contraindicações para a amamentação. Ela atua na regeneração celular, acelerando a cicatrização e promovendo a amamentação com menos dor.</p></div>
+              <div class="answer"><p>A laserterapia de baixa intensidade é uma técnica não invasiva e indolor, utilizada como recurso de cuidado no pós-parto, inclusive no apoio à amamentação. A indicação é definida em avaliação individual, considerando seu histórico e a amamentação. No geral, não possui contraindicações amplas.</p></div>
             </details>
             <details>
               <summary>Como faço para agendar?<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
@@ -680,7 +707,9 @@
           @conexaomaternar
         </a>
         <p>Acompanhe nosso trabalho e entenda por que somos referência em pós-parto em SP</p>
+        <p><a class="ig" href="/taping-pos-parto/">Taping Pós-Parto</a> · <a class="ig" href="/laserterapia-pos-parto/">Laserterapia</a> · <a class="ig" href="/drenagem-linfatica-pos-parto/">Drenagem Linfática</a> · <a class="ig" href="/recuperacao-cesarea/">Recuperação Cesárea</a></p>
         <p>DRA THAINÁ GABY • FISIOTERAPEUTA</p>
+        <p>DRA LARISSA LABANCA • FISIOTERAPEUTA</p>
         <p class="legal">Conexão Clinic Maternar LTDA</p>
       </footer>
     </div>
@@ -708,6 +737,31 @@
           document.body.appendChild(s);
           setTimeout(function () { s.remove(); }, 1050);
         }, { passive: true });
+      })();
+    </script>
+
+    <script>
+      (function(){
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        function cycle(selector, interval){
+          var items=[].slice.call(document.querySelectorAll(selector));
+          if(!items.length) return;
+          var i=0, timer=null, visible=false;
+          function step(){
+            items.forEach(function(el){ el.classList.remove('is-lit'); });
+            items[i % items.length].classList.add('is-lit');
+            i++;
+          }
+          function start(){ if(timer||!visible) return; step(); timer=setInterval(step, interval); }
+          function stop(){ clearInterval(timer); timer=null; items.forEach(function(el){ el.classList.remove('is-lit'); }); }
+          var io=new IntersectionObserver(function(entries){
+            visible=entries.some(function(e){ return e.isIntersecting; });
+            if(visible) start(); else stop();
+          },{threshold:.25});
+          items.forEach(function(el){ io.observe(el); });
+        }
+        cycle('.stats .stat', 1400);
+        cycle('.places span', 900);
       })();
     </script>
   </body>
